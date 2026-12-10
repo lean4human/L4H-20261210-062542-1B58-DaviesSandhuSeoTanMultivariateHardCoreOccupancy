@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062542-1B58-DaviesSandhuSeoTanMultivariateHardCoreOccupancy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph, let $d_v$ be the degree of $v$, and assign a real fugacity $\\lambda_v>0$ to every vertex $v$. Write $\\mathcal{I}(G)$ for the family of independent sets of $G$. In the hard-core model a random independent set $I$ has probability\n$$\\mathbb{P}_{G,\\lambda}(I=J)=\\frac{\\prod_{v\\in J}\\lambda_v}{Z_G(\\lambda)}, \\qquad Z_G(\\lambda)=\\sum_{J\\in\\mathcal{I}(G)}\\prod_{v\\in J}\\lambda_v.$$\nDoes the following inequality hold for every such $G$ and $\\lambda$?\n$$\\mathbb{E}_{G,\\lambda}|I| \\ge \\sum_{v\\in V(G)} \\frac{\\lambda_v}{1+(d_v+1)\\lambda_v}.$$",
+          "title": "Davies et al.’s conjecture on multivariate hard-core occupancy",
+          "value": "The conjecture asks whether the degree and fugacity at each individual vertex suffice to give a universal lower bound on the expected size of a hard-core independent set, even when the vertex fugacities vary freely."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单图，$d_v$ 是顶点 $v$ 的度，并为每个顶点 $v$ 指定一个实数逸度 $\\lambda_v>0$。记 $\\mathcal{I}(G)$ 为 $G$ 的独立集族。在硬核模型中，随机独立集 $I$ 的分布为\n$$\\mathbb{P}_{G,\\lambda}(I=J)=\\frac{\\prod_{v\\in J}\\lambda_v}{Z_G(\\lambda)}, \\qquad Z_G(\\lambda)=\\sum_{J\\in\\mathcal{I}(G)}\\prod_{v\\in J}\\lambda_v.$$\n对每个这样的 $G$ 和 $\\lambda$，下列不等式是否成立？\n$$\\mathbb{E}_{G,\\lambda}|I| \\ge \\sum_{v\\in V(G)} \\frac{\\lambda_v}{1+(d_v+1)\\lambda_v}.$$",
+          "title": "Davies、Sandhu、Seo 与 Tan 的多变量硬核模型占用猜想",
+          "value": "这一猜想检验在各顶点逸度可任意变化的情形下，仅用各顶点自身的度和逸度能否得到硬核模型独立集期望大小的普适下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ewan Davies",
+          "Juspreet Singh Sandhu",
+          "Jaehyeon Seo",
+          "Brian Tan"
+        ],
+        "locator": "§1 (Introduction), printed and PDF p. 2, Theorem 1 and the paragraph immediately following it, beginning with “Theorem 1 gives the best-known progress”, specifically “Strengthening the conjecture, we believe that the multivariate version should hold for any λ in the positive orthant.”",
+        "path": "README.md",
+        "prior_credit": "Davies, Sandhu, Seo, and Tan prove the small-fugacity case in Theorem 1 and propose the unrestricted positive-orthant version immediately afterwards. TrureTuring contributors refute the latter in D5.S3.StatisticalMechanics.HardCore.MultivariateOccupancyRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7, using the three-vertex star with fugacities (15, 2, 2).",
+        "revision": "7be7f015e47a5edb18acf8a970e0f68a37cf0b66",
+        "sha256": "8529516593c355528c36eea1419fa519b1f53239559006e1e2507d57d57cb4c9"
+      },
+      "state": "preparing",
+      "target_digest": "31ee87ee56da3449847021afec13e2fe1f09640e9595151a0b6fdd0c35a83c61"
+    }
+  }
 }
