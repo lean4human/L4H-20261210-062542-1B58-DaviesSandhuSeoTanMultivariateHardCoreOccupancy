@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph, let $d_v$ be the degree of $v$, and assign a real fugacity $\\lambda_v>0$ to every vertex $v$. Write $\\mathcal{I}(G)$ for the family of independent sets of $G$. In the hard-core model a random independent set $I$ has probability",
+      "id": "graph-and-independent-sets",
+      "lean_fragment": "def dsstHardCoreConfigurations {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : Finset (Finset (Fin n)) :=\n  (Finset.univ : Finset (Fin n)).powerset.filter\n    (fun I => G.IsIndepSet (I : Set (Fin n)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathbb{P}_{G,\\lambda}(I=J)=\\frac{\\prod_{v\\in J}\\lambda_v}{Z_G(\\lambda)}, \\qquad Z_G(\\lambda)=\\sum_{J\\in\\mathcal{I}(G)}\\prod_{v\\in J}\\lambda_v.$$",
+      "id": "hard-core-law-and-mean",
+      "lean_fragment": "noncomputable def dsstHardCoreExpectedSize {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (lam : Fin n → ℝ) : ℝ :=\n  (∑ I ∈ dsstHardCoreConfigurations G, (I.card : ℝ) * ∏ v ∈ I, lam v) /\n    (∑ I ∈ dsstHardCoreConfigurations G, ∏ v ∈ I, lam v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph may be any finite simple graph. The real vertex fugacities $\\lambda_v$ are strictly positive and have no upper bound. The empty set is included in $\\mathcal{I}(G)$ and has weight $1$.",
+      "id": "positive-orthant",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (lam : Fin n → ℝ),\n    (∀ v, 0 < lam v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every such $G$ and $\\lambda$?\n$$\\mathbb{E}_{G,\\lambda}|I| \\ge \\sum_{v\\in V(G)} \\frac{\\lambda_v}{1+(d_v+1)\\lambda_v}.$$",
+      "id": "degree-sequence-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (lam : Fin n → ℝ),\n    (∀ v, 0 < lam v) →\n      (∑ v, lam v / (1 + (G.degree v + 1) * lam v)) ≤ dsstHardCoreExpectedSize G lam",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7be7f015e47a5edb18acf8a970e0f68a37cf0b66",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the unrestricted multivariate inequality for finite simple graphs. It computes the expected cardinality by normalizing the cardinality-weighted sum over independent sets.",
+      "credit": "Ewan Davies, Juspreet Singh Sandhu, Jaehyeon Seo, and Brian Tan prove the bounded-fugacity inequality in Theorem 1 and propose its positive-orthant extension in the following paragraph. TrureTuring contributors supply the recorded formal refutation of that extension.",
+      "motivation": "The question asks whether the hard-core model's expected independent-set size has a universal lower bound using only each vertex's degree and its own fugacity.",
+      "statement": "Let $G$ be a finite simple graph, let $d_v$ be the degree of $v$, and assign a real fugacity $\\lambda_v>0$ to every vertex $v$. Write $\\mathcal{I}(G)$ for the family of independent sets of $G$. In the hard-core model a random independent set $I$ has probability\n$$\\mathbb{P}_{G,\\lambda}(I=J)=\\frac{\\prod_{v\\in J}\\lambda_v}{Z_G(\\lambda)}, \\qquad Z_G(\\lambda)=\\sum_{J\\in\\mathcal{I}(G)}\\prod_{v\\in J}\\lambda_v.$$\nDoes the following inequality hold for every such $G$ and $\\lambda$?\n$$\\mathbb{E}_{G,\\lambda}|I| \\ge \\sum_{v\\in V(G)} \\frac{\\lambda_v}{1+(d_v+1)\\lambda_v}.$$",
+      "title": "Davies et al.’s conjecture on multivariate hard-core occupancy"
+    },
+    "zh": {
+      "contribution": "目标形式化了有限简单图上对所有严格正逸度向量提出的多变量不等式，并通过独立集的基数加权和与配分函数之商计算期望。",
+      "credit": "Ewan Davies、Juspreet Singh Sandhu、Jaehyeon Seo 与 Brian Tan 在定理 1 中证明有逸度上限时的不等式，并在下一段提出严格正正交域上的推广。TrureTuring 贡献者给出了该推广的形式化否证。",
+      "motivation": "这个问题考察能否仅用每个顶点自身的度和逸度，为硬核模型中随机独立集的期望大小给出普适下界。",
+      "statement": "设 $G$ 是有限简单图，$d_v$ 是顶点 $v$ 的度，并为每个顶点 $v$ 指定一个实数逸度 $\\lambda_v>0$。记 $\\mathcal{I}(G)$ 为 $G$ 的独立集族。在硬核模型中，随机独立集 $I$ 的分布为\n$$\\mathbb{P}_{G,\\lambda}(I=J)=\\frac{\\prod_{v\\in J}\\lambda_v}{Z_G(\\lambda)}, \\qquad Z_G(\\lambda)=\\sum_{J\\in\\mathcal{I}(G)}\\prod_{v\\in J}\\lambda_v.$$\n对每个这样的 $G$ 和 $\\lambda$，下列不等式是否成立？\n$$\\mathbb{E}_{G,\\lambda}|I| \\ge \\sum_{v\\in V(G)} \\frac{\\lambda_v}{1+(d_v+1)\\lambda_v}.$$",
+      "title": "Davies、Sandhu、Seo 与 Tan 的多变量硬核模型占用猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062542-1B58-DaviesSandhuSeoTanMultivariateHardCoreOccupancy",
+  "review_scope": {
+    "boundary_cases": "The empty vertex set has one independent set of weight one and both sides are zero. Isolated vertices are admitted. Zero coordinates are outside the stated positive orthant.",
+    "correspondence": {
+      "conclusion": "The sum of degree-and-fugacity terms is at most the expected cardinality of the hard-core independent set, with the vertex summands exactly those in Theorem 1.",
+      "correspondence": "Relabelling vertices on Fin n preserves degrees, the independent-set family and the measure. Taking its expected cardinality gives the quotient in dsstHardCoreExpectedSize.",
+      "definitions": "Page 1's hard-core law assigns product weights to the independent sets and divides by the partition function. The frozen Lean computes the induced expected cardinality by a finite weighted sum.",
+      "hypotheses": "Finite simple graphs are quantified on an arbitrary finite vertex count. Every vertex fugacity is a strictly positive real, chosen without a maximum-degree restriction.",
+      "reviewer": "site-review-ctaRWE4cj_f1J2EaKQcVd7XQm0t9RfX7bGCxummuF6E",
+      "scope": "The four authors' unrestricted multivariate conjecture is the frozen proposition. Davies–Kang Conjecture A concerns a common fugacity, and Theorem 1 settles the stated small-fugacity range.",
+      "source_statement": "Theorem 1 in arXiv:2605.05149v1, page 2, supplies the inequality. The paragraph immediately following it conjectures that the inequality holds throughout the positive orthant."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sets, simple graphs and real arithmetic. Its configuration and expected-size definitions supply the mathematical data of the proposition.",
+    "domains": "Lean universally quantifies n in the natural numbers, simple graphs on Fin n, their adjacency decision instances and node-indexed vectors in the strictly positive reals.",
+    "nonvacuity": "Every finite simple graph admits a positive constant fugacity vector. The unit empty-set weight ensures the normalizing partition sum is positive for every permissible input.",
+    "preparer": "site-publication-7be7f015e47a5edb18acf8a970e0f68a37cf0b66",
+    "reviewer": "site-review-ctaRWE4cj_f1J2EaKQcVd7XQm0t9RfX7bGCxummuF6E",
+    "source_sha256": "8529516593c355528c36eea1419fa519b1f53239559006e1e2507d57d57cb4c9",
+    "target_digest": "31ee87ee56da3449847021afec13e2fe1f09640e9595151a0b6fdd0c35a83c61"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ewan Davies",
+      "Juspreet Singh Sandhu",
+      "Jaehyeon Seo",
+      "Brian Tan"
+    ],
+    "locator": "§1 (Introduction), printed and PDF p. 2, Theorem 1 and the paragraph immediately following it, beginning with “Theorem 1 gives the best-known progress”, specifically “Strengthening the conjecture, we believe that the multivariate version should hold for any λ in the positive orthant.”",
+    "path": "README.md",
+    "prior_credit": "Davies, Sandhu, Seo, and Tan prove the small-fugacity case in Theorem 1 and propose the unrestricted positive-orthant version immediately afterwards. TrureTuring contributors refute the latter in D5.S3.StatisticalMechanics.HardCore.MultivariateOccupancyRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7, using the three-vertex star with fugacities (15, 2, 2).",
+    "revision": "7be7f015e47a5edb18acf8a970e0f68a37cf0b66",
+    "sha256": "8529516593c355528c36eea1419fa519b1f53239559006e1e2507d57d57cb4c9"
+  },
+  "source_digest": "8529516593c355528c36eea1419fa519b1f53239559006e1e2507d57d57cb4c9",
+  "sources": {
+    "README.md": {
+      "sha256": "8529516593c355528c36eea1419fa519b1f53239559006e1e2507d57d57cb4c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Independent sets on the full vertex set of the graph. -/\ndef dsstHardCoreConfigurations {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : Finset (Finset (Fin n)) :=\n  (Finset.univ : Finset (Fin n)).powerset.filter\n    (fun I => G.IsIndepSet (I : Set (Fin n)))\n\n/-- Mean cardinality under the hard-core measure with vertex fugacities lam. -/\nnoncomputable def dsstHardCoreExpectedSize {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (lam : Fin n → ℝ) : ℝ :=\n  (∑ I ∈ dsstHardCoreConfigurations G, (I.card : ℝ) * ∏ v ∈ I, lam v) /\n    (∑ I ∈ dsstHardCoreConfigurations G, ∏ v ∈ I, lam v)\n\n/-- The conjectured occupancy bound for all strictly positive fugacities. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (lam : Fin n → ℝ),\n    (∀ v, 0 < lam v) →\n      (∑ v, lam v / (1 + (G.degree v + 1) * lam v)) ≤ dsstHardCoreExpectedSize G lam\n",
+    "state": "preparing",
+    "target_digest": "31ee87ee56da3449847021afec13e2fe1f09640e9595151a0b6fdd0c35a83c61"
+  },
+  "target_id": "proposition"
+}

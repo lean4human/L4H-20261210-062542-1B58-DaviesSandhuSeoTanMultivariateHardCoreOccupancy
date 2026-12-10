@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset is admitted on every graph. If n is zero the only configuration is the empty subset, and an isolated vertex adds an unrestricted choice to the collection.",
+      "clause": "graph-and-independent-sets",
+      "conclusion": "The configurations definition supplies exactly the summation domain for both portions of the hard-core expectation. Independent subsets need not be maximal and each appears once.",
+      "definitions": "The powerset of Finset.univ enumerates all vertex subsets. Filtering by G.IsIndepSet retains exactly the subsets in the independent-set family named in the README and paper.",
+      "dependencies": "The definition uses Mathlib's Finset.univ, powerset, filter and SimpleGraph.IsIndepSet. These provide enumeration of finite subsets and the adjacency exclusion used in the paper.",
+      "hypotheses": "The paper works with finite graphs in the ordinary simple-graph setting. Lean's SimpleGraph is loopless and symmetric. DecidableRel G.Adj supplies the finite tests and is available classically for any such graph.",
+      "nonvacuity": "There is at least the empty configuration for every input graph, and the definition also represents graphs with edges, including the three-vertex star.",
+      "quantifiers": "Every finite simple graph can be relabelled on Fin n for its vertex count n. The universal graph binder covers each such labelled graph and each adjacency decision instance.",
+      "scope_and_credit": "The configuration family comes from Davies, Sandhu, Seo and Tan's definition of the hard-core model on page 1. Relabelling finitely many vertices preserves independence and degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product equals one and the empty configuration contributes zero to the numerator because its cardinality is zero. On an empty vertex set the quotient is zero divided by one.",
+      "clause": "hard-core-law-and-mean",
+      "conclusion": "The numerator is the cardinality-weighted sum and the denominator is the sum of weights, so Lean's quotient is the expectation of the independent set size displayed in the README.",
+      "definitions": "The weight of an independent set is the product of its vertex fugacities. The partition function sums those products. The expectation is the sum of cardinalities weighted by their probabilities.",
+      "dependencies": "The definition depends on the finite independent configurations and Mathlib's real division, finite sums, finite products and natural-to-real cardinality coercion.",
+      "hypotheses": "Each fugacity is strictly positive in the target. Finite independent-set weights are therefore positive and the partition function can serve as the denominator of the stated probability law.",
+      "nonvacuity": "The empty-set term is one and all other terms are nonnegative. Thus the partition sum is at least one and Lean's division represents ordinary normalized expectation at all admissible inputs.",
+      "quantifiers": "For each finite graph and its vertex-indexed real fugacity vector, the probability law ranges over all independent sets and all vertices within each set.",
+      "scope_and_credit": "Section 1, page 1 defines the hard-core measure and its partition function. The README writes the probability of the event that the random independent set equals a configuration in that family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition admits the unique vector on Fin 0 vacuously. When a vertex exists its fugacity may be arbitrarily close to zero from above and can be arbitrarily large.",
+      "clause": "positive-orthant",
+      "conclusion": "Every admissible vector is subject to the full expected-cardinality inequality. The unrestricted range implements the conjecture immediately after Theorem 1.",
+      "definitions": "The positive orthant is the family of real vertex vectors whose entries are all strictly positive, represented by the Lean premise that zero is less than lam v for every v.",
+      "dependencies": "The vertex-domain premise uses only the order on real numbers and quantification over Fin n. The decision instance does not constrain the vector or any graph property.",
+      "hypotheses": "The domain has freely varying positive real fugacities with no upper bound, including no bound involving maximum degree and no requirement of equality between entries.",
+      "nonvacuity": "Assigning fugacity one everywhere gives an admissible vector on any finite graph. Positive unequal coordinates are also admissible on graphs with more than one vertex.",
+      "quantifiers": "After n, the graph, and adjacency decidability, the target universally quantifies a map Fin n to the reals. The premise requires strict positivity separately at every vertex.",
+      "scope_and_credit": "Page 2 attributes the strict positive-orthant extension to the four paper authors. Davies–Kang Conjecture A has a common scalar fugacity, and Theorem 1 supplies the bound on its restricted range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each denominator is strictly positive because the degree is nonnegative and fugacity is positive. An isolated vertex has denominator one plus its fugacity, and the empty graph gives zero on both sides.",
+      "clause": "degree-sequence-lower-bound",
+      "conclusion": "The README and paper place the expectation above the sum. Lean writes that same sum less than or equal to dsstHardCoreExpectedSize, preserving the direction and the weak inequality.",
+      "definitions": "The denominator of the v-summand is one plus the product of the fugacity at v and its degree plus one. Lean's degree counts neighbors in the simple graph.",
+      "dependencies": "The conclusion uses Mathlib's graph degree, vertex sum and real arithmetic together with the frozen expected-size definition. It invokes no result about the truth of the conjecture.",
+      "hypotheses": "The only mathematical restrictions are a finite simple graph and a strictly positive real fugacity at every vertex. The right side of the paper inequality uses no neighborhood fugacity data.",
+      "nonvacuity": "Positive vectors such as the constant-one vector give actual inputs for every finite graph. The upstream counterexample lies in the admitted domain, so the registered universal claim is substantive.",
+      "quantifiers": "The inequality holds in the registered proposition for each finite simple graph and each strictly positive fugacity vector, with the sum indexed by all vertices of that graph.",
+      "scope_and_credit": "The expression comes from Theorem 1 on page 2 and the unrestricted scope from the ensuing conjectural paragraph. The fixed TrureTuring declaration separately refutes this same full universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dcaf47e1b1a6736d1a25e90cbe4fb769c594e62e3963b101638ece527a2d8f85",
+  "repository": "lean4human/L4H-20261210-062542-1B58-DaviesSandhuSeoTanMultivariateHardCoreOccupancy",
+  "reviewer_operation": "site-review-ctaRWE4cj_f1J2EaKQcVd7XQm0t9RfX7bGCxummuF6E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README's original statement and hypotheses cover the whole positive-orthant question posed in the first paragraph after Theorem 1 on page 2. Its degree, independent-set family and normalized hard-core law agree with Section 1. The target formalizes the expected cardinality over those configurations and quantifies every finite simple graph and every strictly positive real fugacity vector. The quantifiers and weak lower-bound direction agree in the original paragraph, both submitted languages and the frozen Lean.",
+  "source_digest": "8529516593c355528c36eea1419fa519b1f53239559006e1e2507d57d57cb4c9",
+  "target_id": "proposition"
+}
